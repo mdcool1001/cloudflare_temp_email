@@ -1,0 +1,20 @@
+# Personal deployment config for mdcool1001's fork (Cloudflare Workers Builds).
+# Variables/secrets stay in the Cloudflare dashboard: keep_vars preserves them.
+name = "email-night-a4fe"
+main = "src/worker.ts"
+compatibility_date = "2026-08-04"
+compatibility_flags = ["nodejs_compat"]
+keep_vars = true
+workers_dev = true
+routes = [
+  { pattern = "apimail.920625.xyz", custom_domain = true },
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "linshi-email"
+database_id = "db23d6fc-67f8-4697-8f53-7dd439d02fc5"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "ec5c0513dec948a8b7a7680d1a6f0480"

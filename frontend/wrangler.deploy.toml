@@ -1,0 +1,12 @@
+# Personal deployment config for mdcool1001's fork (Cloudflare Workers Builds).
+name = "shrill-email-pages"
+compatibility_date = "2026-08-23"
+workers_dev = true
+routes = [
+  { pattern = "mail.920625.xyz", custom_domain = true },
+  { pattern = "mail.mdcyy.com", custom_domain = true },
+]
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
