@@ -18,3 +18,5 @@ database_id = "db23d6fc-67f8-4697-8f53-7dd439d02fc5"
 [[kv_namespaces]]
 binding = "KV"
 id = "ec5c0513dec948a8b7a7680d1a6f0480"
+
+# Workers Builds connected 2026-12-05; pushes to main auto-deploy.

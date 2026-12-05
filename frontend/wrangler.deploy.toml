@@ -10,3 +10,5 @@ routes = [
 [assets]
 directory = "./dist"
 not_found_handling = "single-page-application"
+
+# Workers Builds connected 2026-12-05; pushes to main auto-deploy.
