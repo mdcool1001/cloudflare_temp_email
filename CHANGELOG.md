@@ -7,10 +7,36 @@
   <a href="docs/changelog/CHANGELOG.JA.md">日本語</a> |
   <a href="docs/changelog/CHANGELOG.ES.md">Español</a> |
   <a href="docs/changelog/CHANGELOG.PT-BR.md">Português (Brasil)</a> |
-  <a href="docs/changelog/CHANGELOG.DE.md">Deutsch</a>
+  <a href="docs/changelog/CHANGELOG.DE.md">Deutsch</a> |
+  <a href="docs/changelog/CHANGELOG.AR.md">العربية</a> |
+  <a href="docs/changelog/CHANGELOG.ZH-HANT.md">繁體中文</a> |
+  <a href="docs/changelog/CHANGELOG.FR.md">Français</a> |
+  <a href="docs/changelog/CHANGELOG.RU.md">Русский</a> |
+  <a href="docs/changelog/CHANGELOG.IT.md">Italiano</a>
 </p>
 
-## v1.15.0(main)
+## v1.16.0(main)
+
+### Features
+
+- feat: |Webhook| Improve the Bark preset to POST to `/push` with `device_key` in the JSON body instead of the URL; mail content is no longer included by default, and saved Webhook configurations are unchanged.
+- feat: |i18n| Add Traditional Chinese, French, Russian, and Italian across the interface, Worker, Telegram, and documentation.
+- feat: |i18n| Add localized Worker errors, Telegram language selection, and Arabic documentation
+- feat: |Frontend| Add an Arabic (`ar`) interface language with a right-to-left layout, Arabic-capable fonts, and a complete translation; Arabic is also available as a mail translation target
+
+### Bug Fixes
+
+- fix: |Webhook| Block SSRF via user-configured webhook URLs: only public http/https URLs without embedded credentials are accepted on enable, test and delivery, redirects are no longer followed (replace redirecting URLs with the final endpoint), a disabled legacy webhook can still be turned off, and one failed delivery no longer suppresses the others.
+- fix: |Frontend| Keep the language menu onscreen in the Arabic interface on desktop and mobile.
+- fix: |Config| Use the default for malformed or non-finite numeric settings (such as an empty string, `12abc`, or `Infinity`) while preserving the integer value of existing numeric strings such as `1e3`.
+- fix: |Telegram| Continue sending Telegram mail notifications to other recipients when delivery to one chat fails.
+
+### Improvements
+
+- perf: |Mailbox| The main inbox and Simple Mode skip the email count by default. Enable **Show total pages** in Appearance to use the count for pagination.
+- docs: |Docs| Add a copyable AI agent deployment prompt to the README and Quick Start.
+
+## v1.15.0
 
 ### Features
 
