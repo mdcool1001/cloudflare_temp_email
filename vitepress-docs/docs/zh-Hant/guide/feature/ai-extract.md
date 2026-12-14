@@ -135,12 +135,12 @@ admin*@company.com
 
 ### 瀏覽器自定義模型 {#custom-mail-models}
 
-設定 `ENABLE_CUSTOM_MAIL_PROCESSING = true` 後，無法使用站點模型的郵箱可在 **郵箱設定 → 郵件 AI 助手** 中看到「自定義模型」。開關預設關閉，不要求先配置站點模型。若 Worker 無法確認已配置的站點模型的使用許可權，則暫停開放自定義模型，直到可以重新確認。不改變原有白名單和自動驗證碼提取。
+設定 `ENABLE_CUSTOM_MAIL_PROCESSING = true` 後，可在 **郵箱設定 → 郵件 AI 助手** 中設定自訂模型。有權限的郵箱預設使用站點模型。儲存自訂模型後，摘要和翻譯優先使用自訂模型；移除後恢復站點模型。開關預設關閉，不要求先配置站點模型。若 Worker 無法確認已配置的站點模型的使用許可權，則暫停開放自定義模型，直到可以重新確認。不改變原有白名單和自動驗證碼提取。
 
 點選「配置模型」，選擇 OpenAI Chat Completions、OpenAI Responses 或 Claude Messages，填寫 HTTPS API 地址（必要時帶版本字首）、模型名和專用 API Key。配置按郵箱儲存在瀏覽器，金鑰只保留在當前標籤頁會話中。請使用可信服務，避免使用長期主金鑰。
 
 預設在點選「摘要」或「翻譯」時由瀏覽器直接向模型傳送主題和正文。直連要求模型服務透過 CORS 允許本站來源及對應協議的請求頭。HTML 翻譯複用原有閱讀器並要求模型保留連結和排版，實際結果取決於模型。
 
-如需在 HTTPS 站點使用「使用服務端代理」，主 Worker 的 `compatibility_flags` 必須已包含 [`global_fetch_strictly_public`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public)。否則預檢會拒絕代理，瀏覽器不會提交郵件內容或金鑰。瀏覽器直連不需要此設定。該標誌預設不啟用；如需新增，請先驗證已有的同區域整合。
+在 HTTPS 網站上使用伺服器代理無需額外設定相容性旗標。同一 Cloudflare 區域內的請求沿用 Worker 現有路由，可能直接連線至來源伺服器。
 
-由使用者填寫模型的公網 HTTPS 域名。服務端代理不支援直接填寫 IP 或本地域名。瀏覽器先透過 `GET /api/mails/custom-model?baseUrl=...` 檢查代理和地址，再透過 `POST /api/mails/:mail_id/custom-model` 提交郵件內容和金鑰。Worker 代發前會校驗地址和郵件歸屬，只透過公網連線，不跟隨重定向，不儲存、不快取、不記錄內容或金鑰。代理不可用時，取消勾選「使用服務端代理」並儲存即可改用直連，不會自動切換。
+由使用者填寫模型的公網 HTTPS 域名。服務端代理不支援直接填寫 IP 或本地域名。瀏覽器先透過 `GET /api/mails/custom-model?baseUrl=...` 檢查代理和地址，再透過 `POST /api/mails/:mail_id/custom-model` 提交郵件內容和金鑰。Worker 代發前會校驗地址和郵件歸屬，不跟隨重定向，不儲存、不快取、不記錄內容或金鑰。代理不可用時，取消勾選「使用服務端代理」並儲存即可改用直連，不會自動切換。
